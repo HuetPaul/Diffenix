@@ -6948,9 +6948,9 @@ def sigma_dot(t: np.float64, ys: np.ndarray, phi: np.ndarray, sol: Sol) \
         RH: np.float64 = r_planet * ((m_planet / (3. * sol.Ms)) ** (1 / 3.))  # Hill radius
         # alpha_accr: np.float64 = sol.f_accr * min(np.double(1.), RH / H)  # Final accretion efficiency
         alpha_accr: np.float64 = sol.f_accr
-        if sol.dip == 1:
-            mdot_in: np.float64 = phi[ip + 1]
-            ydot[ip] -= alpha_accr * abs(mdot_in) / (Pi * (sol.r[ip + 1] * sol.r[ip + 1] - sol.r[ip] * sol.r[ip]))
+        # if sol.dip == 1:
+        mdot_in: np.float64 = phi[ip + 1]
+        ydot[ip] -= alpha_accr * abs(mdot_in) / (Pi * (sol.r[ip + 1] * sol.r[ip + 1] - sol.r[ip] * sol.r[ip]))
         #
         # idx: np.ndarray = ip + np.arange(-sol.dip, sol.dip)
         # mdot_in: np.float64 = phi[ip + sol.dip]

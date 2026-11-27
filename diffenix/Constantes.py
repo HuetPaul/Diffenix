@@ -246,7 +246,7 @@ photo_diss["I"][photo_diss["lambdas_nm"] < tabI[0, 0]] = 0.
 
 # Integration parameter
 IT_s: int = 700  #: Spatials steps
-dip: int = 10  #: half of the number of sink cells for a given planets to model the accretion
+dip: int = 1  #: half of the number of sink cells for a given planets to model the accretion
 method: str = 'RK45'  #: 'LSODA','BDF','DOP853','RK45' : Temporal integration method_root
 rtol: np.float64 = np.double(1e-5)  #: Relative tolerance for temporal integration
 atol: np.float64 = np.double(1e-250)  #: Absolute tolerance for temporal integration (by default too small hence to
