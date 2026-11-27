@@ -10,6 +10,14 @@ Welcome to Diffenix's documentation!
 
 This library provide tools to simulate the long term evolution of the gas in an axi-symetrical debris disc
 
+This work is licensed under `Creative Commons Attribution-ShareAlike 4.0 International <https://creativecommons.org/licenses/by-sa/4.0/>`_
+
+
+If you want to use the model for a scientific paper, please refer to our last article :
+
+Huet, P., Kral, Q., &amp; Manchon, L. (2026). Water gas discs in exo-asteroid belts. Astronomy and Astrophysics, 713, A205, EDP. https://doi.org/10.1051/0004-6361/202660427
+
+
 .. image:: logo_diffenix.png
 
 
