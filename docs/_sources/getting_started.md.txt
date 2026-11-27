@@ -111,7 +111,7 @@ sys_sol_ppd: dict = {
     "KB_t0_diss": np.double(10.) * Gyr, "KB_t1_diss": np.double(10.) * Gyr,
     "a_planets": np.array([au]), "m_planets": np.array([Mearth]), "f_accr": np.double(0.5),
     "t0": np.double(5. * Myr),
-    "IT_s": 3000, "dip": 10, "rtol": np.double(1e-6), "atol": np.double(1e-250), "method_root": 'RK45',
+    "IT_s": 3000, "dip": 1, "rtol": np.double(1e-6), "atol": np.double(1e-250), "method_root": 'RK45',
 }
 ```
 
@@ -159,7 +159,7 @@ gr.save()  # The Graphique object will be saved for later reuse (and modificatio
 It is also possible to access the total disc mass as a function of time:
 ```python
 gr = g.loglog(sol.tps / ti.Myr, sol.total_mass() / ti.Mearth, show=False)  # Create the Graphique
-gr.config_ax(xlabel="Time [Myr]", ylabel="Total mass [M$_\oplus$]")  # Set labels for the x and y axes
+gr.config_ax(xlabel="Time [Myr]", ylabel=r"Total mass [M$_\oplus$]")  # Set labels for the x and y axes
 gr.show()  # Show the plot
 gr.filename = "Total_mass"
 gr.directory = sol.directory  # To save the plot in the current working directory, you can comment out this line
@@ -187,7 +187,7 @@ gr.save()  # The Graphique object will be saved for later reuse (and modificatio
 It is possible to obtain the mass flux for an index `i` of `sol.tps`. Let’s plot the last one at one million years:
 ```python
 gr = g.loglog(sol.r, [sol.mass_flux(-1), -sol.mass_flux(-1)], label=[">0", "<0"], show=False)  # Create the Graphique
-gr.config_ax(xlabel="Distance to the central star [au]", ylabel="Mass flux [M$_\oplus$ / Myr]")
+gr.config_ax(xlabel="Distance to the central star [au]", ylabel=r"Mass flux [M$_\oplus$ / Myr]")
 gr.show()  # Show the plot
 gr.filename = "mass_flux"
 gr.directory = sol.directory  # To save the plot in the current working directory, you can comment out this line
@@ -211,7 +211,7 @@ In addition to the diagnostic values saved at each time step, the mass flux at t
 ```python
 gr = g.loglog(sol.diag["time"], [-np.array(sol.flux_planets)[:,1,0], -np.array(sol.flux_planets)[:, 0,0]],
              label=["Inner flux", "Outer flux"], show=False)
-gr.config_ax(xlabel="Time [Myr]", ylabel="Mass flux [M$_\oplus$ / Myr]")
+gr.config_ax(xlabel="Time [Myr]", ylabel=r"Mass flux [M$_\oplus$ / Myr]")
 gr.filename = "planet_mass_flux"
 gr.save_figure(dpi=100)  # A 100 dpi PNG image will be saved
 gr.save()  # The Graphique object will be saved for later reuse (and modification if needed)
@@ -223,7 +223,7 @@ We can then estimate the accreted mass onto the planet as a function of time:
 gr = g.loglog(sol.diag["time"],
               ti.cumulative_trapezoid(np.array(sol.flux_planets)[:,1,0] - np.array(sol.flux_planets)[:, 0,0],
                                       sol.diag["time"], initial=0.) / ti.Mearth, show=False)
-gr.config_ax(xlabel="Time [Myr]", ylabel="Accreted mass [M$_\oplus$]")
+gr.config_ax(xlabel="Time [Myr]", ylabel=r"Accreted mass [M$_\oplus$]")
 gr.filename = "Simulation_ppd_planet_mass"
 gr.save()
 gr.save_figure(dpi=400)
@@ -268,10 +268,10 @@ gr.show()
 The species names are all in capital letters and can be found in `sol.nom_mu`.
 To gain a better understanding of how the surface density has changed over time, you can also use a second type of plot:
 ```python
-gr_tot = sol.image_surface_density(save=True, show=True)  # For the total surface density
-gr_tot = sol.image_surface_density("H2O", save=True, show=True, cmap="default", color_min=g.C1,
+gr_tot = sol.graph_image_surface_density(save=True, show=True)  # For the total surface density
+gr_tot = sol.graph_image_surface_density("H2O", save=True, show=True, cmap="default", color_min=g.C1,
                                    color_max=g.C2)  # For the water surface density
-gr_tot = sol.image_surface_density("O", save=True, show=True, plot_sigma_crit=False, cmap="default",
+gr_tot = sol.graph_image_surface_density("O", save=True, show=True, plot_sigma_crit=False, cmap="default",
                                    color_min=g.C17, color_max=g.C13)  # For the oxygen surface density
 ```
 ![result](Simulation_ab1_Image_total_surface_density.png)
